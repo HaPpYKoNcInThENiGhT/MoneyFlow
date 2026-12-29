@@ -1,189 +1,51 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>MONEYFLOW – Finanzplaner</title>
-body[data-theme="light"] {
-  --bg:#f0f3f7;
-  --panel:#ffffff;
-  --muted:#64748b;
-  --line:#d7dee8;
-  color:#172033;
-  color-scheme:light;
-}
-body[data-theme="light"] .hero {
-  background:#e2f4f2;
-  color:#172033;
-}
-body[data-theme="light"] .metric {
-  background:#00000008;
-}
-body[data-theme="light"] input,
-body[data-theme="light"] select {
-  background:#fff;
-  color:#172033;
-  border-color:#cbd5e1;
-}
-body[data-theme="light"] .card {
-  box-shadow:0 3px 12px #00000008;
-}<style>
-:root{color-scheme:dark;--bg:#090d12;--panel:#131a22;--muted:#9ba8b7;--line:#26313d;--teal:#27c3bd;--orange:#ff814d;--purple:#b66be8;--blue:#579cff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-h1{font-size:23px;letter-spacing:1.8px;margin:0}h2{font-size:17px;margin:0 0 14px}p{color:var(--muted);margin:5px 0}
-.pill{font-size:12px;border:1px solid #28534f;color:#65ddd0;padding:6px 10px;border-radius:20px}
-.hero{background:radial-gradient(circle at 15% 15%,#103334,#151a22 65%);border:1px solid #244344;border-radius:22px;padding:22px;margin-bottom:16px}
-.kicker{font-size:12px;color:#b5c3cc}.total{font-size:38px;font-weight:750;letter-spacing:-1px;margin:5px 0 18px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#ffffff0b;border-radius:13px;padding:11px}.metric small{display:block;color:#aab6c1;font-size:11px}.metric strong{display:block;font-size:16px;margin-top:4px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;color:#b7c2ce;font-size:12px;margin:0 0 6px}
-input,select{width:100%;border:1px solid #344250;background:#0b1118;color:white;border-radius:11px;padding:12px;font:inherit;min-width:0}
-button{border:0;border-radius:11px;background:var(--teal);color:#061414;font-weight:700;padding:12px 15px;font:inherit;cursor:pointer}
-button.secondary{background:#263442;color:#f4f7fa}button.danger{background:#40252a;color:#ffb1b1}
-.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
-.bar{height:11px;background:#27313c;border-radius:20px;overflow:hidden;display:flex;margin:14px 0 8px}.bar span{height:100%}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.item small{display:block;color:var(--muted);margin-top:3px}.amount{font-weight:650;white-space:nowrap}
-.empty{color:var(--muted);font-size:13px;padding:8px 0}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-@media(max-width:480px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.total{font-size:34px}}
-</style></head>
-<body><main>
-<div class="top">
-  <div><h1>MONEYFLOW</h1><p>Dein Geld. Dein Überblick.</p></div>
-  <div style="position:relative">
-    <button id="settingsBtn" class="secondary">⋮</button>
-    <div id="settingsMenu" class="card" style="display:none;position:absolute;right:0;top:45px;width:240px;z-index:10;margin:0">
-      <h2>Design einstellen</h2>
-      <label for="themeChoice">Farbschema</label>
-      <select id="themeChoice">
-        <option value="dark">Dark Mode</option>
-        <option value="light">Light Mode</option>
-      </select>
-      <label for="colorChoice" style="margin-top:12px">Akzentfarbe</label>
-      <select id="colorChoice">
-        <option value="#27c3bd">Türkis</option>
-        <option value="#579cff">Blau</option>
-        <option value="#b66be8">Lila</option>
-        <option value="#ff814d">Orange</option>
-        <option value="#ef6699">Pink</option>
-        <option value="#78bd55">Grün</option>
-      </select>
-      <button id="closeSettings" class="secondary" style="width:100%;margin-top:14px">Schließen</button>
-    </div>
-  </div>
-</div>
-<section class="hero">
-<div class="kicker">FREI VERFÜGBAR IN DIESEM MONAT</div><div class="total" id="available">—</div>
-<div class="metrics">
-<div class="metric"><small>Einnahmen</small><strong id="mIncome">—</strong></div>
-<div class="metric"><small>Fixkosten</small><strong id="mFixed">—</strong></div>
-<div class="metric"><small>Sparziel</small><strong id="mSave">—</strong></div>
-</div>
-<div class="bar"><span id="fixedBar" style="background:var(--orange)"></span><span id="saveBar" style="background:var(--blue)"></span><span id="freeBar" style="background:var(--teal)"></span></div>
-<div class="legend"><span><i class="dot" style="background:var(--orange)"></i>Fixkosten</span><span><i class="dot" style="background:var(--blue)"></i>Sparen</span><span><i class="dot" style="background:var(--teal)"></i>Übrig</span></div>
-</section>
-<section class="card">
-<h2>1. Monatsbudget</h2>
-<div class="grid">
-<div><label for="income">Einnahmen / Startbudget (€)</label><input id="income" type="number" min="0" step=".01" value="2800"></div>
-<div><label for="fixed">Fixkosten (€)</label><input id="fixed" type="number" min="0" step=".01" value="1182"></div>
-<div><label for="saving">Sparziel (€)</label><input id="saving" type="number" min="0" step=".01" placeholder="z. B. 250"></div>
-<div><label for="days">Tage bis zum nächsten Geld</label><input id="days" type="number" min="1" step="1" value="31"></div>
-</div>
-<p class="note">Trage hier dein monatliches Geld und deine festen Rechnungen ein. Das Sparziel wird direkt reserviert.</p>
-</section>
-<section class="card">
-<h2>2. Ausgaben eintragen</h2>
-<div class="grid">
-<div><label for="desc">Wofür?</label><input id="desc" placeholder="z. B. Einkaufen"></div>
-<div><label for="amount">Betrag (€)</label><input id="amount" type="number" min=".01" step=".01" placeholder="0,00"></div>
-</div>
-<div class="row" style="margin-top:10px"><div><label for="category">Kategorie</label><select id="category"><option>Lebensmittel</option><option>Freizeit</option><option>Transport</option><option>Shopping</option><option>Abos</option><option>Sonstiges</option></select></div><button id="add" style="align-self:end">Ausgabe hinzufügen</button></div>
-<div style="margin-top:15px"><div class="kicker">BISHER AUSGEGEBEN</div><strong id="spentTotal" style="font-size:23px">0,00 €</strong></div>
-<div id="expenses" class="list" style="margin-top:8px"><div class="empty">Noch keine Ausgaben eingetragen.</div></div>
-</section>
-<section class="card">
-<h2>3. Dein Wochenbudget</h2>
-<div class="kicker">NACH FIXKOSTEN, SPARZIEL UND AUSGABEN</div>
-<div id="weekly" style="font-size:32px;font-weight:750;margin:4px 0">—</div>
-<p id="daily" class="note"></p>
-</section>
-<section class="card">
-<h2>4. Sparfortschritt</h2>
-<div class="row" style="justify-content:space-between"><span class="note">Monatliches Sparziel</span><strong id="goalText">—</strong></div>
-<div class="bar"><span id="progress" style="background:var(--blue);width:0%"></span></div>
-<p class="note">Deine Angaben werden lokal in diesem Browser auf diesem Gerät gespeichert. Es gibt keine Bankverbindung.</p>
-<button class="secondary" id="reset" style="margin-top:10px">Alle Daten zurücksetzen</button>
-</section>
-</main>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090c"><title>MONEYFLOW – Finanzplaner</title>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:#17181c;--panel2:#24252b;--muted:#a1a3ad;--line:#303139;--teal:#28c7c0;--orange:#ff814d;--blue:#42b9ef;--purple:#b66be8;--green:#29bd83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f6f8;font:15px system-ui,sans-serif}body[data-theme=light]{color-scheme:light;--bg:#f0f2f6;--panel:#fff;--panel2:#e8ebf0;--muted:#687080;--line:#d8dce4;color:#172033}body[data-theme=light] input,body[data-theme=light] select{background:#fff;color:#172033;border-color:#cbd1dc}
+main{max-width:760px;margin:auto;padding:18px 14px 45px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}h1{font-size:23px;letter-spacing:1.5px;margin:0}h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);margin:5px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0}.hero{background:radial-gradient(circle at 15% 15%,#123b3b,#17191f 67%);border:1px solid #244c4b;border-radius:22px;padding:20px;margin-bottom:14px}body[data-theme=light] .hero{background:#e2f4f2;color:#172033}
+button{border:0;border-radius:12px;background:var(--teal);color:#061414;font-weight:700;padding:11px 14px;font:inherit}button.secondary{background:var(--panel2);color:inherit;border:1px solid var(--line)}button.danger{background:#47272d;color:#ffb5bd}.tabs,.periods{display:flex;gap:8px;margin:12px 0;overflow:auto}.tabs button,.periods button{background:var(--panel2);color:var(--muted);white-space:nowrap}.tabs button.active,.periods button.active{background:#183b3a;color:#75e4dc}
+.kicker{font-size:11px;letter-spacing:.7px;color:var(--muted);text-transform:uppercase}.total{font-size:35px;font-weight:800;margin:5px 0 15px}.metrics,.grid,.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metrics{grid-template-columns:repeat(3,1fr)}.metric,.stat{background:#ffffff0b;border-radius:13px;padding:11px}.metric small,.stat span{display:block;color:var(--muted);font-size:11px}.metric strong,.stat strong{display:block;font-size:16px;margin-top:5px}.stat strong{font-size:19px}.field{margin-bottom:10px}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}input,select{width:100%;border:1px solid #3a3d47;background:#0e1015;color:white;border-radius:11px;padding:11px;font:inherit;min-width:0}.row{display:flex;gap:9px;align-items:end}.row>*{flex:1}.bar{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden;display:flex;margin:13px 0 8px}.bar span{height:100%}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.list{display:grid;gap:7px}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item small{display:block;color:var(--muted);margin-top:3px}.amount{font-weight:700;white-space:nowrap}.note{font-size:12px;line-height:1.5;color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:8px 0}.chart{height:175px;width:100%;display:block;margin-top:10px}.labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.donut{width:170px;height:170px}.donut-area{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.donut-legend{display:grid;gap:8px;flex:1;font-size:12px;color:var(--muted);min-width:130px}.menu{position:relative}.menu-pop{display:none;position:absolute;right:0;top:44px;width:220px;z-index:5;box-shadow:0 12px 30px #0008}footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:480px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.total{font-size:31px}}
+</style></head><body><main>
+<header><div><h1>MONEYFLOW</h1><p>Dein Geld. Dein Überblick.</p></div><div class="menu"><button class="secondary" id="settingsBtn">⋮</button><div class="card menu-pop" id="settingsMenu"><h2>Design einstellen</h2><div class="field"><label>Farbschema</label><select id="themeChoice"><option value="dark">Dark Mode</option><option value="light">Light Mode</option></select></div><div class="field"><label>Akzentfarbe</label><select id="colorChoice"><option value="#28c7c0">Türkis</option><option value="#42b9ef">Blau</option><option value="#b66be8">Lila</option><option value="#ff814d">Orange</option><option value="#ef6699">Pink</option><option value="#29bd83">Grün</option></select></div><button class="secondary" id="closeSettings">Schließen</button></div></div></header>
+<nav class="tabs"><button class="active" data-tab="home">Übersicht</button><button data-tab="analysis">Analysen</button></nav>
+<section id="home"><section class="hero"><div class="kicker">Frei verfügbar in diesem Monat</div><div class="total" id="available">—</div><div class="metrics"><div class="metric"><small>Einnahmen</small><strong id="mIncome">—</strong></div><div class="metric"><small>Fixkosten</small><strong id="mFixed">—</strong></div><div class="metric"><small>Sparziel</small><strong id="mSave">—</strong></div></div><div class="bar"><span id="fixedBar" style="background:var(--orange)"></span><span id="saveBar" style="background:var(--blue)"></span><span id="freeBar" style="background:var(--teal)"></span></div><div class="legend"><span>🟠 Fixkosten</span><span>🔵 Sparen</span><span>🟢 Übrig</span></div></section>
+<section class="card"><h2>1. Monatsbudget</h2><div class="grid"><div class="field"><label>Einnahmen / Startbudget (€)</label><input id="income" type="number" min="0" step=".01" value="2800"></div><div class="field"><label>Fixkosten (€)</label><input id="fixed" type="number" min="0" step=".01" value="1182"></div><div class="field"><label>Sparziel (€)</label><input id="saving" type="number" min="0" step=".01" placeholder="250"></div><div class="field"><label>Tage bis zum nächsten Geld</label><input id="days" type="number" min="1" value="31"></div></div><p class="note">Dein monatliches Geld und feste Rechnungen. Das Sparziel wird reserviert.</p></section>
+<section class="card"><h2>2. Ausgabe eintragen</h2><div class="grid"><div class="field"><label>Wofür?</label><input id="desc" placeholder="z. B. Einkaufen"></div><div class="field"><label>Betrag (€)</label><input id="amount" type="number" min=".01" step=".01" placeholder="0,00"></div></div><div class="row"><div class="field"><label>Kategorie</label><select id="category"><option>Lebensmittel</option><option>Freizeit</option><option>Transport</option><option>Shopping</option><option>Abos</option><option>Wohnen</option><option>Sonstiges</option></select></div><button id="addExpense">Ausgabe hinzufügen</button></div><div class="kicker">Bisher ausgegeben</div><strong id="spentTotal" style="font-size:22px">0,00 €</strong><div id="expenses" class="list"></div></section>
+<section class="card"><h2>3. Dein Wochenbudget</h2><div class="kicker">Nach Fixkosten, Sparziel und Ausgaben</div><div id="weekly" style="font-size:31px;font-weight:800;margin:5px 0">—</div><p id="daily" class="note"></p></section>
+<section class="card"><h2>4. Sparfortschritt</h2><strong id="goalText">—</strong><div class="bar"><span id="progress" style="background:var(--blue);width:0%"></span></div><p class="note">Deine Angaben werden lokal auf diesem Gerät gespeichert. Keine Bankverbindung.</p></section></section>
+<section id="analysis" hidden>
+<section class="card"><h2>Analysen</h2><p>Deine Finanzen im Überblick.</p><div class="periods" id="periods"><button class="active" data-period="30">1 M.</button><button data-period="7">1 W.</button><button data-period="180">6 M.</button><button data-period="365">1 J.</button><button data-period="all">Max</button></div><div class="stats"><div class="stat"><span>Einnahmen</span><strong id="aIncome">0 €</strong></div><div class="stat"><span>Ausgaben</span><strong id="aExpense">0 €</strong></div><div class="stat"><span>Netto-Cashflow</span><strong id="aNet">0 €</strong></div><div class="stat"><span>Buchungen</span><strong id="aCount">0</strong></div></div></section>
+<section class="card"><h2>Kontostand-Verlauf</h2><p class="note">Aus Startbudget und erfassten Buchungen berechnet.</p><canvas id="balanceChart" class="chart"></canvas><div class="labels"><span id="chartStart">Start</span><span id="chartEnd">Heute</span></div></section>
+<section class="card"><h2>Einnahmen & Ausgaben</h2><canvas id="flowChart" class="chart"></canvas><div class="legend"><span>🟢 Einnahmen</span><span>🔴 Ausgaben</span></div></section>
+<section class="card"><h2>Gesamtvermögen</h2><div class="stat"><span>Erfasster Vermögenswert</span><strong id="assetTotal">0,00 €</strong></div><div class="donut-area"><canvas id="assetChart" class="donut" width="340" height="340"></canvas><div id="assetLegend" class="donut-legend"></div></div><p class="note">Vermögenswerte manuell eintragen; keine automatische Bankabfrage.</p><div class="grid"><div class="field"><label>Bezeichnung</label><input id="assetName" placeholder="z. B. Sparkonto"></div><div class="field"><label>Wert (€)</label><input id="assetValue" type="number" min="0" step=".01"></div></div><div class="row"><div class="field"><label>Kategorie</label><select id="assetType"><option>Erspartes</option><option>Konten</option><option>Sonstiges</option></select></div><button id="addAsset">Vermögen hinzufügen</button></div><div id="assets" class="list"></div></section>
+<section class="card"><h2>Buchungen</h2><div id="transactions" class="list"></div><div class="field"><label>Neue Einnahme – Bezeichnung</label><input id="incomeName" placeholder="z. B. Gehalt"></div><div class="row"><div class="field"><label>Betrag (€)</label><input id="incomeAmount" type="number" min=".01" step=".01"></div><button id="addIncome">Einnahme hinzufügen</button></div></section></section>
+<footer>MONEYFLOW · Deine Finanzen. Dein Überblick.</footer></main>
 <script>
-const $=id=>document.getElementById(id), euro=n=>(Number(n)||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
-let expenses=[];
-function load(){try{const d=JSON.parse(localStorage.getItem('moneyflow-v1')||'{}');['income','fixed','saving','days'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});expenses=Array.isArray(d.expenses)?d.expenses:[]}catch(e){}}
-function save(){const d={};['income','fixed','saving','days'].forEach(k=>d[k]=$(k).value);d.expenses=expenses;localStorage.setItem('moneyflow-v1',JSON.stringify(d))}
-function num(k){return Math.max(0,Number($(k).value)||0)}
-function render(){
- const income=num('income'),fixed=num('fixed'),saving=num('saving'),days=Math.max(1,num('days')),spent=expenses.reduce((s,x)=>s+x.amount,0);
- const free=income-fixed-saving-spent,usable=Math.max(0,free);
- $('available').textContent=euro(free);$('available').style.color=free<0?'#ff9b86':'#fff';
- $('mIncome').textContent=euro(income);$('mFixed').textContent=euro(fixed);$('mSave').textContent=euro(saving);$('spentTotal').textContent=euro(spent);
- const base=income||1;$('fixedBar').style.width=Math.min(100,fixed/base*100)+'%';$('saveBar').style.width=Math.min(100,saving/base*100)+'%';$('freeBar').style.width=Math.max(0,Math.min(100,usable/base*100))+'%';
- $('weekly').textContent=euro(free/(days/7));$('weekly').style.color=free<0?'#ff9b86':'#54ddbd';$('daily').textContent=euro(free/days)+' pro Tag im Durchschnitt.';
- $('goalText').textContent=euro(saving);$('progress').style.width=(saving?Math.min(100,Math.max(0,saving/(income||1)*100)):0)+'%';
- $('expenses').innerHTML=expenses.length?'':'<div class="empty">Noch keine Ausgaben eingetragen.</div>';
- expenses.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='item';const left=document.createElement('div');left.textContent=x.desc;const small=document.createElement('small');small.textContent=x.category;left.appendChild(small);const right=document.createElement('div');right.className='row';right.style.flex='0 0 auto';const val=document.createElement('span');val.className='amount';val.textContent='− '+euro(x.amount);const del=document.createElement('button');del.className='danger';del.textContent='×';del.setAttribute('aria-label','Ausgabe löschen');del.onclick=()=>{expenses=expenses.filter(y=>y.id!==x.id);save();render()};right.append(val,del);d.append(left,right);$('expenses').appendChild(d)});
-}
-['income','fixed','saving','days'].forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
-$('add').onclick=()=>{const desc=$('desc').value.trim(),amount=Number($('amount').value);if(!desc||!Number.isFinite(amount)||amount<=0){alert('Bitte einen Namen und einen gültigen Betrag eingeben.');return}expenses.push({id:Date.now()+Math.random(),desc,amount,category:$('category').value});$('desc').value='';$('amount').value='';save();render()};
-$('reset').onclick=()=>{if(confirm('Wirklich alle MONEYFLOW-Daten auf diesem Gerät löschen?')){localStorage.removeItem('moneyflow-v1');expenses=[];['income','fixed','saving','days'].forEach((k,i)=>$(k).value=['2800','1182','','31'][i]);render()}};
-const settingsBtn = $('settingsBtn');
-const settingsMenu = $('settingsMenu');
-const themeChoice = $('themeChoice');
-const colorChoice = $('colorChoice');
-
-function applyDesign() {
-  const theme = localStorage.getItem('mf-theme') || 'dark';
-  const color = localStorage.getItem('mf-color') || '#27c3bd';
-
-  document.body.dataset.theme = theme;
-  document.documentElement.style.setProperty('--teal', color);
-
-  themeChoice.value = theme;
-  colorChoice.value = color;
-}
-
-settingsBtn.onclick = () => {
-  settingsMenu.style.display =
-    settingsMenu.style.display === 'none' ? 'block' : 'none';
-};
-
-$('closeSettings').onclick = () => {
-  settingsMenu.style.display = 'none';
-};
-
-themeChoice.onchange = () => {
-  localStorage.setItem('mf-theme', themeChoice.value);
-  applyDesign();
-};
-
-colorChoice.onchange = () => {
-  localStorage.setItem('mf-color', colorChoice.value);
-  applyDesign();
-};
-
-applyDesign();load();render();
-</script><script>
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
-</script>
-</body></html>
+const $=id=>document.getElementById(id),euro=n=>(Number(n)||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'}),today=()=>new Date().toISOString().slice(0,10);
+let expenses=[],incomes=[],assets=[],period=30;
+function load(){let d={};try{d=JSON.parse(localStorage.getItem('moneyflow-v1')||'{}')}catch(e){}['income','fixed','saving','days'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});expenses=Array.isArray(d.expenses)?d.expenses.map(x=>({...x,date:x.date||today()})):[];incomes=Array.isArray(d.incomes)?d.incomes:[];assets=Array.isArray(d.assets)?d.assets:[]}
+function save(){let d={};['income','fixed','saving','days'].forEach(k=>d[k]=$(k).value);Object.assign(d,{expenses,incomes,assets});localStorage.setItem('moneyflow-v1',JSON.stringify(d))}
+function n(k){return Math.max(0,Number($(k).value)||0)}
+function renderHome(){let income=n('income'),fixed=n('fixed'),saving=n('saving'),days=Math.max(1,n('days')),spent=expenses.filter(x=>x.date.slice(0,7)===today().slice(0,7)).reduce((s,x)=>s+Number(x.amount),0),free=income-fixed-saving-spent,base=income||1;$('available').textContent=euro(free);$('available').style.color=free<0?'#ff8b8b':'';$('mIncome').textContent=euro(income);$('mFixed').textContent=euro(fixed);$('mSave').textContent=euro(saving);$('spentTotal').textContent=euro(spent);$('fixedBar').style.width=Math.min(100,fixed/base*100)+'%';$('saveBar').style.width=Math.min(100,saving/base*100)+'%';$('freeBar').style.width=Math.max(0,Math.min(100,free/base*100))+'%';$('weekly').textContent=euro(free/(days/7));$('daily').textContent=euro(free/days)+' pro Tag im Durchschnitt.';$('goalText').textContent=euro(saving);$('progress').style.width=Math.min(100,saving/base*100)+'%';$('expenses').innerHTML='';if(!expenses.length)$('expenses').innerHTML='<div class="empty">Noch keine Ausgaben eingetragen.</div>';expenses.slice().reverse().forEach(x=>{let el=document.createElement('div');el.className='item';let l=document.createElement('div');l.textContent=x.desc;let sm=document.createElement('small');sm.textContent=(x.category||'Sonstiges')+' · '+x.date;l.append(sm);let r=document.createElement('div');r.className='row';r.style.flex='0 0 auto';let v=document.createElement('b');v.textContent='− '+euro(x.amount);let b=document.createElement('button');b.className='danger';b.textContent='×';b.onclick=()=>{expenses=expenses.filter(z=>z.id!==x.id);save();render()};r.append(v,b);el.append(l,r);$('expenses').append(el)})}
+function add(type,name,amount,category){let x={id:Date.now()+Math.random(),desc:name,amount:Number(amount),category,date:today()};(type==='income'?incomes:expenses).push(x);save();render()}
+function drawLine(c,vals,color){let ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;ctx.scale(d,d);ctx.clearRect(0,0,w,h);let max=Math.max(1,...vals),min=Math.min(0,...vals),range=Math.max(1,max-min),pad=12;ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');for(let i=0;i<4;i++){let y=pad+(h-2*pad)*i/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}if(!vals.length)return;ctx.beginPath();vals.forEach((v,i)=>{let x=pad+(w-2*pad)*(vals.length===1?.5:i/(vals.length-1)),y=h-pad-(v-min)/range*(h-2*pad);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke()}
+function drawBars(c,ins,outs){let ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;ctx.scale(d,d);ctx.clearRect(0,0,w,h);let max=Math.max(1,...ins,...outs),group=w/Math.max(1,ins.length),bw=Math.min(13,group*.25),base=h-12;ins.forEach((v,i)=>{let x=i*group+group/2;ctx.fillStyle='#29bd83';ctx.fillRect(x-bw-2,base-v/max*(h-24),bw,v/max*(h-24));ctx.fillStyle='#ff5266';let o=outs[i]||0;ctx.fillRect(x+2,base-o/max*(h-24),bw,o/max*(h-24))})}
+function renderAnalysis(){let all=[...incomes.map(x=>({...x,kind:'in'})),...expenses.map(x=>({...x,kind:'out'}))].sort((a,b)=>a.date.localeCompare(b.date)),cut=new Date();cut.setDate(cut.getDate()-(period==='all'?99999:Number(period)));let tx=period==='all'?all:all.filter(x=>new Date(x.date+'T12:00:00')>=cut),inc=tx.filter(x=>x.kind==='in').reduce((s,x)=>s+x.amount,0),out=tx.filter(x=>x.kind==='out').reduce((s,x)=>s+x.amount,0);$('aIncome').textContent=euro(inc);$('aExpense').textContent=euro(out);$('aNet').textContent=euro(inc-out);$('aCount').textContent=tx.length;$('aNet').style.color=inc<out?'#ff8b8b':'var(--teal)';
+let days=period==='all'?365:Number(period),count=Math.min(24,Math.max(7,Math.ceil(days/Math.max(1,days/12)))),ins=Array(count).fill(0),outs=Array(count).fill(0),bal=Array(count).fill(n('income')),start=new Date();start.setDate(start.getDate()-days+1);let before=n('income');all.filter(x=>new Date(x.date+'T12:00:00')<start).forEach(x=>before+=(x.kind==='in'?1:-1)*x.amount);let run=before;for(let i=0;i<count;i++){let from=new Date(start);from.setDate(from.getDate()+i*days/count);let to=new Date(start);to.setDate(to.getDate()+(i+1)*days/count);tx.forEach(x=>{let dt=new Date(x.date+'T12:00:00');if(dt>=from&&dt<to){if(x.kind==='in')ins[i]+=x.amount;else outs[i]+=x.amount}});run+=ins[i]-outs[i];bal[i]=run}drawLine($('balanceChart'),bal,'#f3f3f5');drawBars($('flowChart'),ins,outs);$('chartStart').textContent=start.toLocaleDateString('de-DE');$('chartEnd').textContent=new Date().toLocaleDateString('de-DE');
+let types=['Erspartes','Konten','Sonstiges'],cols=['#ff814d','#28c7c0','#c7c9ce'],vals=types.map(t=>assets.filter(a=>a.type===t).reduce((s,a)=>s+a.value,0)),total=vals.reduce((a,b)=>a+b,0),c=$('assetChart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let st=-Math.PI/2;vals.forEach((v,i)=>{if(!v)return;let en=st+v/total*Math.PI*2;ctx.beginPath();ctx.arc(170,170,135,st,en-.04);ctx.strokeStyle=cols[i];ctx.lineWidth=24;ctx.lineCap='round';ctx.stroke();st=en});if(!total){ctx.beginPath();ctx.arc(170,170,135,0,Math.PI*2);ctx.strokeStyle='#393b43';ctx.lineWidth=24;ctx.stroke()}$('assetTotal').textContent=euro(total);$('assetLegend').innerHTML=types.map((t,i)=>'<div><i class="dot" style="background:'+cols[i]+'"></i>'+t+' · <b>'+euro(vals[i])+'</b></div>').join('');
+$('transactions').innerHTML='';if(!tx.length)$('transactions').innerHTML='<div class="empty">Noch keine Buchungen in diesem Zeitraum.</div>';tx.slice().reverse().forEach(x=>{let el=document.createElement('div');el.className='item';let l=document.createElement('div');l.textContent=x.desc;let sm=document.createElement('small');sm.textContent=x.date+' · '+x.category;l.append(sm);let r=document.createElement('b');r.className='amount';r.style.color=x.kind==='in'?'var(--green)':'#ff7180';r.textContent=(x.kind==='in'?'+ ':'− ')+euro(x.amount);el.append(l,r);$('transactions').append(el)});
+$('assets').innerHTML='';assets.forEach(a=>{let el=document.createElement('div');el.className='item';let l=document.createElement('div');l.textContent=a.name;let sm=document.createElement('small');sm.textContent=a.type;l.append(sm);let r=document.createElement('div');r.className='row';r.style.flex='0 0 auto';let v=document.createElement('b');v.textContent=euro(a.value);let b=document.createElement('button');b.className='danger';b.textContent='×';b.onclick=()=>{assets=assets.filter(z=>z.id!==a.id);save();render()};r.append(v,b);el.append(l,r);$('assets').append(el)})}
+function render(){renderHome();renderAnalysis()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('home').hidden=b.dataset.tab!=='home';$('analysis').hidden=b.dataset.tab!=='analysis';if(!$('analysis').hidden)renderAnalysis()});
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));renderAnalysis()});
+['income','fixed','saving','days'].forEach(k=>$(k).oninput=()=>{save();render()});
+$('addExpense').onclick=()=>{let name=$('desc').value.trim(),v=Number($('amount').value);if(!name||v<=0)return alert('Bitte Bezeichnung und gültigen Betrag eingeben.');add('out',name,v,$('category').value);$('desc').value='';$('amount').value=''};
+$('addIncome').onclick=()=>{let name=$('incomeName').value.trim(),v=Number($('incomeAmount').value);if(!name||v<=0)return alert('Bitte Bezeichnung und gültigen Betrag eingeben.');add('in',name,v,'Einnahme');$('incomeName').value='';$('incomeAmount').value=''};
+$('addAsset').onclick=()=>{let name=$('assetName').value.trim(),v=Number($('assetValue').value);if(!name||v<0||!Number.isFinite(v))return alert('Bitte Bezeichnung und gültigen Wert eingeben.');assets.push({id:Date.now()+Math.random(),name,value:v,type:$('assetType').value});save();$('assetName').value='';$('assetValue').value='';render()};
+$('settingsBtn').onclick=()=>{$('settingsMenu').style.display=$('settingsMenu').style.display==='block'?'none':'block'};$('closeSettings').onclick=()=>{$('settingsMenu').style.display='none'};
+function design(){document.body.dataset.theme=localStorage.getItem('mf-theme')||'dark';let color=localStorage.getItem('mf-color')||'#28c7c0';document.documentElement.style.setProperty('--teal',color);$('themeChoice').value=document.body.dataset.theme;$('colorChoice').value=color}
+$('themeChoice').onchange=()=>{localStorage.setItem('mf-theme',$('themeChoice').value);design()};$('colorChoice').onchange=()=>{localStorage.setItem('mf-color',$('colorChoice').value);design()};
+window.onresize=()=>{if(!$('analysis').hidden)renderAnalysis()};design();load();render();
+</script></body></html>
