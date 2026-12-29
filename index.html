@@ -9,7 +9,30 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>MONEYFLOW – Finanzplaner</title>
-<style>
+body[data-theme="light"] {
+  --bg:#f0f3f7;
+  --panel:#ffffff;
+  --muted:#64748b;
+  --line:#d7dee8;
+  color:#172033;
+  color-scheme:light;
+}
+body[data-theme="light"] .hero {
+  background:#e2f4f2;
+  color:#172033;
+}
+body[data-theme="light"] .metric {
+  background:#00000008;
+}
+body[data-theme="light"] input,
+body[data-theme="light"] select {
+  background:#fff;
+  color:#172033;
+  border-color:#cbd5e1;
+}
+body[data-theme="light"] .card {
+  box-shadow:0 3px 12px #00000008;
+}<style>
 :root{color-scheme:dark;--bg:#090d12;--panel:#131a22;--muted:#9ba8b7;--line:#26313d;--teal:#27c3bd;--orange:#ff814d;--purple:#b66be8;--blue:#579cff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
@@ -34,7 +57,30 @@ button.secondary{background:#263442;color:#f4f7fa}button.danger{background:#4025
 @media(max-width:480px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.grid{grid-template-columns:1fr}.total{font-size:34px}}
 </style></head>
 <body><main>
-<div class="top"><div><h1>MONEYFLOW</h1><p>Dein Geld. Dein Überblick.</p></div><span class="pill">MONATSPLANER</span></div>
+<div class="top">
+  <div><h1>MONEYFLOW</h1><p>Dein Geld. Dein Überblick.</p></div>
+  <div style="position:relative">
+    <button id="settingsBtn" class="secondary">⋮</button>
+    <div id="settingsMenu" class="card" style="display:none;position:absolute;right:0;top:45px;width:240px;z-index:10;margin:0">
+      <h2>Design einstellen</h2>
+      <label for="themeChoice">Farbschema</label>
+      <select id="themeChoice">
+        <option value="dark">Dark Mode</option>
+        <option value="light">Light Mode</option>
+      </select>
+      <label for="colorChoice" style="margin-top:12px">Akzentfarbe</label>
+      <select id="colorChoice">
+        <option value="#27c3bd">Türkis</option>
+        <option value="#579cff">Blau</option>
+        <option value="#b66be8">Lila</option>
+        <option value="#ff814d">Orange</option>
+        <option value="#ef6699">Pink</option>
+        <option value="#78bd55">Grün</option>
+      </select>
+      <button id="closeSettings" class="secondary" style="width:100%;margin-top:14px">Schließen</button>
+    </div>
+  </div>
+</div>
 <section class="hero">
 <div class="kicker">FREI VERFÜGBAR IN DIESEM MONAT</div><div class="total" id="available">—</div>
 <div class="metrics">
@@ -99,7 +145,42 @@ function render(){
 ['income','fixed','saving','days'].forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
 $('add').onclick=()=>{const desc=$('desc').value.trim(),amount=Number($('amount').value);if(!desc||!Number.isFinite(amount)||amount<=0){alert('Bitte einen Namen und einen gültigen Betrag eingeben.');return}expenses.push({id:Date.now()+Math.random(),desc,amount,category:$('category').value});$('desc').value='';$('amount').value='';save();render()};
 $('reset').onclick=()=>{if(confirm('Wirklich alle MONEYFLOW-Daten auf diesem Gerät löschen?')){localStorage.removeItem('moneyflow-v1');expenses=[];['income','fixed','saving','days'].forEach((k,i)=>$(k).value=['2800','1182','','31'][i]);render()}};
-load();render();
+const settingsBtn = $('settingsBtn');
+const settingsMenu = $('settingsMenu');
+const themeChoice = $('themeChoice');
+const colorChoice = $('colorChoice');
+
+function applyDesign() {
+  const theme = localStorage.getItem('mf-theme') || 'dark';
+  const color = localStorage.getItem('mf-color') || '#27c3bd';
+
+  document.body.dataset.theme = theme;
+  document.documentElement.style.setProperty('--teal', color);
+
+  themeChoice.value = theme;
+  colorChoice.value = color;
+}
+
+settingsBtn.onclick = () => {
+  settingsMenu.style.display =
+    settingsMenu.style.display === 'none' ? 'block' : 'none';
+};
+
+$('closeSettings').onclick = () => {
+  settingsMenu.style.display = 'none';
+};
+
+themeChoice.onchange = () => {
+  localStorage.setItem('mf-theme', themeChoice.value);
+  applyDesign();
+};
+
+colorChoice.onchange = () => {
+  localStorage.setItem('mf-color', colorChoice.value);
+  applyDesign();
+};
+
+applyDesign();load();render();
 </script><script>
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
